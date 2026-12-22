@@ -23,7 +23,7 @@ export class MenusController {
   @Get()
   findAll(@Query(new ZodValidationPipe(QueryMenusSchema)) query: QueryMenusDto) {
     return this.menusService.findAll(
-      {shop:query.shop, maxPrice:query.maxPrice}, query.page, query.limit,
+      {shop:query.shop, maxPrice:    query.maxPrice}, query.page, query.limit,
     );
   }
 

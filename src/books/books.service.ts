@@ -3,6 +3,8 @@ import { Book, books } from './books.data.js';
  
 @Injectable()
 export class BooksService {
+  constructor(private readonly prisma: PrismaService) {} //เพิ่ม prismaService 
+
   private items: Book[] = [...books];
   private nextId = 11;
  
