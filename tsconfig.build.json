@@ -5,4 +5,8 @@
   },
   "include": ["src"],
   "exclude": ["node_modules", "test", "dist", "**/*spec.ts"]
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)

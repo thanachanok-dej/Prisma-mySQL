@@ -31,8 +31,13 @@ export * from "./enums.js"
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
+<<<<<<< HEAD
  * // Fetch zero or more Books
  * const books = await prisma.book.findMany()
+=======
+ * // Fetch zero or more Menus
+ * const menus = await prisma.menu.findMany()
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -42,7 +47,14 @@ export type PrismaClient<LogOpts extends Prisma.LogLevel = never, OmitOpts exten
 export { Prisma }
 
 /**
+<<<<<<< HEAD
  * Model Book
  * 
  */
 export type Book = Prisma.BookModel
+=======
+ * Model Menu
+ * 
+ */
+export type Menu = Prisma.MenuModel
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)

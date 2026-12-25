@@ -20,7 +20,11 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "mysql",
+<<<<<<< HEAD
   "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Get a free hosted Postgres database in seconds: `npx create-db`\n\ngenerator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n}\n\nmodel Book {\n  id        Int      @id @default(autoincrement())\n  title     String   @db.VarChar(150)\n  author    String   @db.VarChar(100)\n  category  String   @db.VarChar(30)\n  price     Decimal  @db.Decimal(10, 2)\n  year      Int\n  createdAt DateTime @default(now())\n\n  @@map(\"books\")\n}\n",
+=======
+  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n}\n\nmodel Menu {\n  id         Int      @id @default(autoincrement())\n  name       String   @db.VarChar(120)\n  shop       String   @db.VarChar(100)\n  category   String   @db.VarChar(30)\n  sku        String?  @unique @db.VarChar(20)\n  price      Decimal  @db.Decimal(10, 2)\n  spicyLevel Int      @default(0) @map(\"spicy_level\")\n  createdAt  DateTime @default(now())\n\n  @@map(\"menus\")\n}\n",
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -32,10 +36,17 @@ const config: runtime.GetPrismaClientConfig = {
   }
 }
 
+<<<<<<< HEAD
 config.runtimeDataModel = JSON.parse("{\"models\":{\"Book\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"title\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"author\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"category\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"price\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"year\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"books\",\"schema\":null}},\"enums\":{},\"types\":{}}")
 config.parameterizationSchema = {
   strings: JSON.parse("[\"where\",\"Book.findUnique\",\"Book.findUniqueOrThrow\",\"orderBy\",\"cursor\",\"Book.findFirst\",\"Book.findFirstOrThrow\",\"Book.findMany\",\"data\",\"Book.createOne\",\"Book.createMany\",\"Book.updateOne\",\"Book.updateMany\",\"create\",\"update\",\"Book.upsertOne\",\"Book.deleteOne\",\"Book.deleteMany\",\"having\",\"_count\",\"_avg\",\"_sum\",\"_min\",\"_max\",\"Book.groupBy\",\"Book.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"title\",\"author\",\"category\",\"price\",\"year\",\"createdAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"search\",\"_relevance\",\"set\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
   graph: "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"
+=======
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Menu\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"shop\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"category\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"sku\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"price\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"spicyLevel\",\"kind\":\"scalar\",\"type\":\"Int\",\"dbName\":\"spicy_level\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"menus\",\"schema\":null}},\"enums\":{},\"types\":{}}")
+config.parameterizationSchema = {
+  strings: JSON.parse("[\"where\",\"Menu.findUnique\",\"Menu.findUniqueOrThrow\",\"orderBy\",\"cursor\",\"Menu.findFirst\",\"Menu.findFirstOrThrow\",\"Menu.findMany\",\"data\",\"Menu.createOne\",\"Menu.createMany\",\"Menu.updateOne\",\"Menu.updateMany\",\"create\",\"update\",\"Menu.upsertOne\",\"Menu.deleteOne\",\"Menu.deleteMany\",\"having\",\"_count\",\"_avg\",\"_sum\",\"_min\",\"_max\",\"Menu.groupBy\",\"Menu.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"name\",\"shop\",\"category\",\"sku\",\"price\",\"spicyLevel\",\"createdAt\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"search\",\"_relevance\",\"set\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
+  graph: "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"
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 }
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
@@ -70,8 +81,13 @@ export interface PrismaClientConstructor {
    * const prisma = new PrismaClient({
    *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
    * })
+<<<<<<< HEAD
    * // Fetch zero or more Books
    * const books = await prisma.book.findMany()
+=======
+   * // Fetch zero or more Menus
+   * const menus = await prisma.menu.findMany()
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
    * ```
    * 
    * Read more in our [docs](https://pris.ly/d/client).
@@ -94,8 +110,13 @@ export interface PrismaClientConstructor {
  * const prisma = new PrismaClient({
  *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
  * })
+<<<<<<< HEAD
  * // Fetch zero or more Books
  * const books = await prisma.book.findMany()
+=======
+ * // Fetch zero or more Menus
+ * const menus = await prisma.menu.findMany()
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
  * ```
  * 
  * Read more in our [docs](https://pris.ly/d/client).
@@ -189,6 +210,7 @@ export interface PrismaClient<
   }>>
 
       /**
+<<<<<<< HEAD
    * `prisma.book`: Exposes CRUD operations for the **Book** model.
     * Example usage:
     * ```ts
@@ -197,6 +219,16 @@ export interface PrismaClient<
     * ```
     */
   get book(): Prisma.BookDelegate<ExtArgs, { omit: OmitOpts }>;
+=======
+   * `prisma.menu`: Exposes CRUD operations for the **Menu** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Menus
+    * const menus = await prisma.menu.findMany()
+    * ```
+    */
+  get menu(): Prisma.MenuDelegate<ExtArgs, { omit: OmitOpts }>;
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 }
 
 export function getPrismaClientClass(): PrismaClientConstructor {

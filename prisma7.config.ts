@@ -2,7 +2,11 @@
 // npm install --save-dev prisma dotenv
 import 'dotenv/config';
 import { defineConfig, env } from 'prisma/config';
+<<<<<<< HEAD
  
+=======
+
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 export default defineConfig({
   schema: 'prisma/schema.prisma',
   migrations: {
@@ -13,3 +17,7 @@ export default defineConfig({
     url: env('DATABASE_URL'),
   },
 });
+<<<<<<< HEAD
+=======
+
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)

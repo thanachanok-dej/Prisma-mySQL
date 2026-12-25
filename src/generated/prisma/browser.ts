@@ -18,7 +18,14 @@ export { Prisma }
 export * as $Enums from './enums.js'
 export * from './enums.js';
 /**
+<<<<<<< HEAD
  * Model Book
  * 
  */
 export type Book = Prisma.BookModel
+=======
+ * Model Menu
+ * 
+ */
+export type Menu = Prisma.MenuModel
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)

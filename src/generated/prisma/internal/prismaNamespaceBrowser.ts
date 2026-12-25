@@ -51,7 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+<<<<<<< HEAD
   Book: 'Book'
+=======
+  Menu: 'Menu'
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -70,6 +74,7 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
 
 
+<<<<<<< HEAD
 export const BookScalarFieldEnum = {
   id: 'id',
   title: 'title',
@@ -81,6 +86,20 @@ export const BookScalarFieldEnum = {
 } as const
 
 export type BookScalarFieldEnum = (typeof BookScalarFieldEnum)[keyof typeof BookScalarFieldEnum]
+=======
+export const MenuScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  shop: 'shop',
+  category: 'category',
+  sku: 'sku',
+  price: 'price',
+  spicyLevel: 'spicyLevel',
+  createdAt: 'createdAt'
+} as const
+
+export type MenuScalarFieldEnum = (typeof MenuScalarFieldEnum)[keyof typeof MenuScalarFieldEnum]
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 
 
 export const SortOrder = {
@@ -91,6 +110,7 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+<<<<<<< HEAD
 export const BookOrderByRelevanceFieldEnum = {
   title: 'title',
   author: 'author',
@@ -98,4 +118,22 @@ export const BookOrderByRelevanceFieldEnum = {
 } as const
 
 export type BookOrderByRelevanceFieldEnum = (typeof BookOrderByRelevanceFieldEnum)[keyof typeof BookOrderByRelevanceFieldEnum]
+=======
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const MenuOrderByRelevanceFieldEnum = {
+  name: 'name',
+  shop: 'shop',
+  category: 'category',
+  sku: 'sku'
+} as const
+
+export type MenuOrderByRelevanceFieldEnum = (typeof MenuOrderByRelevanceFieldEnum)[keyof typeof MenuOrderByRelevanceFieldEnum]
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 

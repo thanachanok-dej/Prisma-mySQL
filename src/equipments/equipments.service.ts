@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+<<<<<<< HEAD
 import { CreateEquipmentDto } from './dto/create-equipments.dto.js';
 import { UpdateEquipmentDto } from './dto/update-equipments.dto.js';
 import { Equipment, equipments } from './equipments.data.js';
@@ -19,6 +20,32 @@ export class EquipmentsService {
         (filter.status === undefined || e.status === filter.status),
     );
 
+=======
+import { CreateEquipmentDto } from './dto/create-equipment.dto.js';
+import { UpdateEquipmentDto } from './dto/update-equipment.dto.js';
+import { equipments, Equipment } from './equipments.data.js';
+
+@Injectable()
+export class EquipmentsService {
+  private items: Equipment[] = [...equipments];
+  private nextId = 11;
+
+  findAll(
+    type: string | undefined,
+    status: string | undefined,
+    page: number,
+    limit: number,
+  ) {
+    let filtered = this.items;
+
+    if (type !== undefined) {
+      filtered = filtered.filter((e) => e.type === type);
+    }
+
+    if (status !== undefined) {
+      filtered = filtered.filter((e) => e.status === status);
+    }
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
     const start = (page - 1) * limit;
     return {
       data: filtered.slice(start, start + limit),
@@ -31,6 +58,7 @@ export class EquipmentsService {
     };
   }
 
+<<<<<<< HEAD
   search(keyword: string) {
     const k = keyword.toLowerCase();
     return this.items.filter((e) => e.name.toLowerCase().includes(k));
@@ -72,3 +100,34 @@ export class EquipmentsService {
     this.items.splice(this.items.indexOf(equipment), 1);
   }
 }
+=======
+  search(q: string) {
+    const keyword = q.trim().toLowerCase();
+    return this.items.filter((e) => e.name.toLowerCase().includes(keyword));
+  }
+
+  findOne(id: number) {
+    const item = this.items.find((e) => e.id === id);
+    if (!item) throw new NotFoundException(`ไม่พบอุปกรณ์ id ${id}`);
+    return item;
+  }
+
+  create(dto: CreateEquipmentDto) {
+    const item = { id: this.nextId++, ...dto };
+    this.items.push(item);
+    return item;
+  }
+
+  update(id: number, dto: UpdateEquipmentDto) {
+    const item = this.findOne(id);
+    Object.assign(item, dto);
+    return item;
+  }
+
+  remove(id: number): void {
+    const index = this.items.findIndex((e) => e.id === id);
+    if (index === -1) throw new NotFoundException(`ไม่พบอุปกรณ์ id ${id}`);
+    this.items.splice(index, 1);
+  }
+}
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)

@@ -8,5 +8,9 @@
  *
  * 🟢 You can import this file directly.
  */
+<<<<<<< HEAD
 export type * from './models/Book.js'
+=======
+export type * from './models/Menu.js'
+>>>>>>> a8bef86 (finally i'm done | happy christmas & happy new year)
 export type * from './commonInputTypes.js'
